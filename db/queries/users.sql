@@ -1,0 +1,7 @@
+-- name: CreateUser :one
+INSERT INTO users (name, dob)
+VALUES ($1, $2)
+RETURNING id, name, dob;
+
+-- name: GetUser :one
+SELECT id, name, dob FROM users WHERE id = $1;
